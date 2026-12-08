@@ -1,0 +1,10 @@
+{
+  "createProductPayload": {
+    "name": "Sample Product",
+    "price": 19.99
+  },
+  "updateProductPayload": {
+    "name": "Updated Product",
+    "price": 24.99
+  }
+}

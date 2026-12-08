@@ -1,0 +1,16 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "customer": "Manoj K",
+            "email": "pdttest260798@gmail.com",
+            "password": "Postit100@"
+        },
+        {
+         "id": 2,
+            "seller": "Alpha",
+            "email": "ravali.testnam@gmail.com",
+            "password": "Qwertyu@9876"
+        }
+    ]
+}

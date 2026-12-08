@@ -1,0 +1,45 @@
+%% High-Level Architecture (Simplified STDIO MCP)
+flowchart TB
+    subgraph Dev[Developer]
+        IDE[VS Code Extension]
+    end
+
+    subgraph Ext[Extension Layer]
+        CMD[Commands/UI]
+        SVC[MCP Service]
+        COPI[Copilot Adapter]
+    end
+
+    subgraph Server[MCP Server Process]
+        REG[Tool Registry]
+        TOOL[generate_test_cases_from_content]
+        PARS[Strict Parser]
+        PRPT[Prompt Builder]
+    end
+
+    subgraph WS[Workspace]
+        STORIES[user-story *.md]
+        OUTPUT[test-cases outputs]
+        CONF[Config]
+    end
+
+    subgraph External[External]
+        JIRA[JIRA]
+        COP[GitHub Copilot]
+    end
+
+    IDE --> CMD
+    CMD --> SVC
+    CMD --> JIRA
+    SVC --> Server
+    SVC --> COPI
+    COPI --> COP
+    REG --> TOOL --> PARS
+    TOOL --> PRPT
+    PRPT --> COPI
+    TOOL --> OUTPUT
+    STORIES --> COPI
+    CONF --> SVC
+    JIRA --> STORIES
+
+    %% Notes: Single STDIO child process reused; strict validation before writing files.

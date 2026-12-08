@@ -1,0 +1,6 @@
+*.ts linguist-language=TypeScript
+allure-report/* linguist-vendored
+allure-results/* linguist-vendored
+playwright-report/* linguist-vendored
+test-results/* linguist-vendored
+*.js linguist-generated=true

@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Align with moduleResolution node16; VS Code supports native Node16 module graph
+    "module": "Node16",
+    // Use node16 resolution (stable) instead of deprecated classic / node10
+    "moduleResolution": "node16",
+    "target": "ES2020",
+    "outDir": "out",
+    "rootDir": "src",
+    "lib": ["ES2020", "DOM"],
+    // Enable incremental builds for faster iteration in large extension source
+    "incremental": true,
+    "tsBuildInfoFile": "./.tsbuildinfo",
+    // Generate declarations for potential future sharing (can be toggled off if not needed)
+    "declaration": true,
+    "declarationMap": true,
+    // Explicit types used inside extension
+    "types": ["node", "vscode"],
+    // Ensure source maps match outDir
+    "sourceMap": true,
+    // Preserve symlinked packages resolution (monorepo friendliness)
+    "preserveSymlinks": false
+  },
+  "exclude": [
+    "node_modules",
+    ".vscode-test",
+    "jiraConnectionTest.ts",
+    "out",
+    "scripts"
+  ]
+}

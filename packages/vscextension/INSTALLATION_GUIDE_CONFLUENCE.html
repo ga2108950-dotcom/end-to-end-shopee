@@ -1,0 +1,325 @@
+<h1>JIRA &amp; Confluence VS Code Extension - Installation &amp; Configuration Guide</h1>
+
+<p>
+  Complete guide for installing, configuring, and using the SE Test Automation VS Code extension for
+  JIRA and Confluence integration.
+</p>
+
+<hr />
+
+<h2>Table of Contents</h2>
+
+<p>
+  <ac:structured-macro ac:name="toc">
+    <ac:parameter ac:name="printable">true</ac:parameter>
+    <ac:parameter ac:name="style">disc</ac:parameter>
+    <ac:parameter ac:name="maxLevel">3</ac:parameter>
+    <ac:parameter ac:name="minLevel">1</ac:parameter>
+    <ac:parameter ac:name="type">list</ac:parameter>
+    <ac:parameter ac:name="outline">clear</ac:parameter>
+    <ac:parameter ac:name="include">.*</ac:parameter>
+  </ac:structured-macro>
+</p>
+
+<hr />
+
+<h2>Prerequisites</h2>
+
+<p>Before installing the extension, ensure you have:</p>
+
+<h3>Required Access &amp; Credentials</h3>
+
+<h4>For JIRA Integration:</h4>
+
+<ul>
+  <li>Access to a JIRA Server/Data Center instance</li>
+  <li>
+    One of the following authentication methods:
+    <ul>
+      <li><strong>Personal Access Token (PAT)</strong> - Recommended</li>
+      <li><strong>Username &amp; Password</strong> - Alternative option (less secure)</li>
+    </ul>
+  </li>
+</ul>
+
+<h4>For Confluence Integration (Optional):</h4>
+
+<ul>
+  <li>Access to a Confluence instance</li>
+  <li><strong>Personal Access Token (PAT)</strong> or username/password</li>
+</ul>
+
+<h3>How to Generate Personal Access Tokens</h3>
+
+<h4>JIRA Server/Data Center PAT:</h4>
+
+<ol>
+  <li>Log in to your JIRA instance</li>
+  <li>Go to <strong>Profile</strong> → <strong>Personal Access Tokens</strong></li>
+  <li>Click <strong>Create token</strong></li>
+  <li>Set an expiration date and label</li>
+  <li>Copy and save the token securely</li>
+</ol>
+
+<h4>Confluence PAT:</h4>
+
+<ol>
+  <li>Log in to your Confluence instance</li>
+  <li>Go to <strong>Profile</strong> → <strong>Personal Access Tokens</strong></li>
+  <li>Click <strong>Create token</strong></li>
+  <li>Copy and save the token securely</li>
+</ol>
+
+<hr />
+
+<h2>Installing the Extension</h2>
+
+<h3>Method 1: Install from VSIX File (Recommended)</h3>
+
+<h4>Via Right-Click in VS Code Explorer:</h4>
+
+<ol>
+  <li><strong>Open Visual Studio Code</strong></li>
+  <li>
+    <strong>Open the folder</strong> containing the <code>.vsix</code> file in the VS Code Explorer
+  </li>
+  <li>
+    <strong>Right-click</strong> on the <code>.vsix</code> file (e.g.,
+    <code>se-test-automation-0.0.1.vsix</code>)
+  </li>
+  <li><strong>Select:</strong> <code>Install Extension VSIX</code></li>
+  <li>
+    <strong>Wait for installation</strong> - You'll see a notification in the bottom-right corner
+  </li>
+  <li>
+    <strong>Reload VS Code</strong> when prompted (or manually with <code>Ctrl+R</code> /
+    <code>Cmd+R</code>)
+  </li>
+</ol>
+
+<h4>Via Command Palette:</h4>
+
+<ol>
+  <li>
+    <strong>Open the Command Palette</strong>
+    <ul>
+      <li>Windows/Linux: <code>Ctrl+Shift+P</code></li>
+      <li>macOS: <code>Cmd+Shift+P</code></li>
+    </ul>
+  </li>
+  <li><strong>Type and select:</strong> <code>Extensions: Install from VSIX...</code></li>
+  <li>
+    <strong>Navigate to and select</strong> the <code>.vsix</code> file:
+    <ac:structured-macro ac:name="code">
+      <ac:plain-text-body><![CDATA[se-test-automation-0.0.1.vsix]]></ac:plain-text-body>
+    </ac:structured-macro>
+  </li>
+  <li>
+    <strong>Wait for installation</strong> - You'll see a notification in the bottom-right corner
+  </li>
+  <li>
+    <strong>Reload VS Code</strong> when prompted (or manually with <code>Ctrl+R</code> /
+    <code>Cmd+R</code>)
+  </li>
+</ol>
+
+<h4>Via Terminal/Command Line:</h4>
+
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">bash</ac:parameter>
+  <ac:plain-text-body
+    ><![CDATA[code --install-extension se-test-automation-0.0.1.vsix]]></ac:plain-text-body
+  >
+</ac:structured-macro>
+
+<h3>Method 2: Development Mode (For Developers)</h3>
+
+<ol>
+  <li>Open the <code>packages/vscextension</code> folder in VS Code</li>
+  <li>Press <code>F5</code> to launch the Extension Development Host</li>
+  <li>A new VS Code window will open with the extension loaded</li>
+</ol>
+
+<hr />
+
+<h2>Configuration</h2>
+
+<p>The extension can be configured using either:</p>
+
+<ul>
+  <li>
+    <strong>Environment Variables</strong> (<code>.env</code> file) - <strong>Recommended</strong>
+  </li>
+  <li><strong>VS Code Settings</strong> (<code>settings.json</code>)</li>
+</ul>
+
+<h3>JIRA Configuration</h3>
+
+<h4>Option A: Using .env File (Recommended)</h4>
+
+<p>Create a <code>.env</code> file in your <strong>workspace root directory</strong>:</p>
+
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">bash</ac:parameter>
+  <ac:plain-text-body
+    ><![CDATA[# JIRA Configuration JIRA_URL=https://jira.yourcompany.com
+    JIRA_PAT_TOKEN=your-personal-access-token-here # Alternative: Basic Auth with Password #
+    JIRA_USERNAME=your-username # JIRA_PASSWORD=your-password # Optional: Project Default
+    JIRA_PROJECT=PROJ # Optional: SSL Configuration (for self-signed certificates)
+    JIRA_REJECT_UNAUTHORIZED=false # JIRA_CA_CERT_PATH=/path/to/ca-certificate.pem # Optional:
+    Logging JIRA_LOG_LEVEL=info # Optional: Environment-specific config
+    JIRA_ENV=dev]]></ac:plain-text-body
+  >
+</ac:structured-macro>
+
+<ac:structured-macro ac:name="info">
+  <ac:rich-text-body>
+    <p><strong>Important Notes:</strong></p>
+    <ul>
+      <li>
+        Replace <code>https://jira.yourcompany.com</code> with your actual JIRA Server/Data Center
+        URL
+      </li>
+      <li>
+        <strong>Never commit the <code>.env</code> file</strong> to version control (add it to
+        <code>.gitignore</code>)
+      </li>
+      <li>Choose <strong>only one</strong> authentication method (PAT or Username/Password)</li>
+    </ul>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<h4>Option B: Using VS Code Settings</h4>
+
+<p>1. Open VS Code Settings:</p>
+<ul>
+  <li>Windows/Linux: <code>Ctrl+,</code></li>
+  <li>macOS: <code>Cmd+,</code></li>
+</ul>
+
+<p>2. Search for: <code>jira test automation</code></p>
+
+<p>3. Configure the following settings:</p>
+
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">json</ac:parameter>
+  <ac:plain-text-body
+    ><![CDATA[{ // Basic Configuration "jiraTestAutomation.jiraUrl": "https://jira.yourcompany.com",
+    "jiraTestAutomation.jiraPersonalAccessToken": "your-pat-token", // Or use Username/Password //
+    "jiraTestAutomation.jiraUsername": "your-username", // "jiraTestAutomation.jiraPassword":
+    "your-password", // Optional Settings "jiraTestAutomation.jiraProject": "PROJ",
+    "jiraTestAutomation.outputDirectory": "test-cases", "jiraTestAutomation.logLevel": "info",
+    "jiraTestAutomation.rejectUnauthorized": true }]]></ac:plain-text-body
+  >
+</ac:structured-macro>
+
+<h3>Confluence Configuration</h3>
+
+<h4>Option A: Using .env File (Recommended)</h4>
+
+<p>Add to your <code>.env</code> file:</p>
+
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">bash</ac:parameter>
+  <ac:plain-text-body
+    ><![CDATA[# Confluence Configuration CONFLUENCE_ENABLED=true
+    CONFLUENCE_URL=https://confluence.yourcompany.com CONFLUENCE_PAT_TOKEN=your-confluence-pat-token
+    # Alternative: Basic Auth # CONFLUENCE_USERNAME=your-username #
+    CONFLUENCE_PASSWORD=your-password # Optional: Default Space
+    CONFLUENCE_SPACE_KEY=DEV]]></ac:plain-text-body
+  >
+</ac:structured-macro>
+
+<h4>Option B: Using VS Code Settings</h4>
+
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">json</ac:parameter>
+  <ac:plain-text-body
+    ><![CDATA[{ // Enable Confluence "jiraTestAutomation.confluenceEnabled": true,
+    "jiraTestAutomation.confluenceUrl": "https://confluence.yourcompany.com",
+    "jiraTestAutomation.confluencePersonalAccessToken": "your-pat-token", // Or use
+    Username/Password // "jiraTestAutomation.confluenceUsername": "your-username", // Optional
+    "jiraTestAutomation.confluenceSpaceKey": "DEV" }]]></ac:plain-text-body
+  >
+</ac:structured-macro>
+
+<hr />
+
+<h2>First-Time Setup</h2>
+
+<h3>Step 1: Verify Installation</h3>
+
+<ol>
+  <li>Open VS Code</li>
+  <li>Look for the <strong>"SE JIRA"</strong> icon in the Activity Bar (left sidebar)</li>
+  <li>If Confluence is enabled, you'll also see a <strong>"Confluence"</strong> icon</li>
+</ol>
+
+<h3>Step 2: Test JIRA Connection</h3>
+
+<ol>
+  <li>Click on the <strong>SE JIRA</strong> icon in the Activity Bar</li>
+  <li>In the <strong>Welcome</strong> panel, click <strong>"🔧 Test JIRA Connection"</strong></li>
+  <li>Wait for the connection test to complete</li>
+</ol>
+
+<p><strong>Expected Results:</strong></p>
+<ul>
+  <li>✅ <strong>Success:</strong> "JIRA connection successful! ✅ Logged in as: your-name"</li>
+  <li>❌ <strong>Failure:</strong> Error message with troubleshooting information</li>
+</ul>
+
+<h3>Step 3: Test Confluence Connection (Optional)</h3>
+
+<p>If you enabled Confluence:</p>
+
+<ol>
+  <li>Click <strong>"🌐 Test Confluence Connection"</strong> in the Welcome panel</li>
+  <li>Wait for the connection test to complete</li>
+</ol>
+
+<p><strong>Expected Results:</strong></p>
+<ul>
+  <li>
+    ✅ <strong>Success:</strong> "Confluence connection successful! ✅ Connected to: Your Company
+    Wiki"
+  </li>
+  <li>❌ <strong>Failure:</strong> Error message with troubleshooting information</li>
+</ul>
+
+<h3>Step 4: Verify Extension Features</h3>
+
+<p>After successful connection, you should see:</p>
+
+<ul>
+  <li><strong>JIRA User Stories</strong> view (empty until you fetch issues)</li>
+  <li><strong>Confluence Spaces</strong> view (empty until you fetch spaces)</li>
+  <li>Welcome panel with action buttons</li>
+</ul>
+
+<hr />
+
+<ac:structured-macro ac:name="info">
+  <ac:rich-text-body>
+    <p>
+      <strong>Note:</strong> This is a Confluence Storage Format (XHTML) version of the installation
+      guide. The remaining sections (Using JIRA Integration, Using Confluence Integration,
+      Troubleshooting, Advanced Configuration, and Appendices) follow the same pattern and can be
+      converted similarly.
+    </p>
+    <p>To create a Confluence page:</p>
+    <ol>
+      <li>Copy this HTML content</li>
+      <li>Use the Confluence REST API to create a page with this content as the body</li>
+      <li>Or paste into Confluence's HTML editor mode</li>
+    </ol>
+  </ac:rich-text-body>
+</ac:structured-macro>
+
+<hr />
+
+<p>
+  <strong>Last Updated:</strong> December 10, 2025<br />
+  <strong>Extension Version:</strong> 0.0.1<br />
+  <strong>Minimum VS Code Version:</strong> 1.104.0
+</p>

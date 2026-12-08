@@ -1,0 +1,52 @@
+%% Test Case Generation End-to-End Sequence (VS Code Extension ↔ MCP Server)
+%% This diagram reflects the simplified STDIO-only architecture.
+sequenceDiagram
+    autonumber
+    %% Participants
+    actor User as Developer
+    participant VSCode as VS Code Command Handler
+    participant McpService as MCP Service (Extension)
+    participant StdIoServer as MCP Server (Child Process)
+    participant Copilot as GitHub Copilot
+    participant FS as File System
+
+    User->>VSCode: Click command \n`jiraTestAutomation.generateTestCases`
+    VSCode->>VSCode: Build userStory string from JIRA issue
+    VSCode->>McpService: generateTestCases(userStory, projectName, outputPath,...)
+    activate McpService
+    McpService->>McpService: ensureServer()
+    alt First invocation (server not started)
+        McpService->>StdIoServer: spawn child `node dist/server-stdio.js`
+        activate StdIoServer
+        Note right of StdIoServer: Initializes tool registry
+    else Already running
+        McpService->>McpService: reuse existing process
+    end
+
+    McpService->>StdIoServer: JSON-RPC tools/list
+    StdIoServer-->>McpService: { tools: [generate_test_cases_from_content] }
+    McpService->>McpService: gatherWorkspaceContext()
+    McpService->>Copilot: Prompt (user story + context)
+    loop Retry (maxAttempts ≤ 5)
+        Copilot-->>McpService: Candidate JSON text
+        alt Valid non-empty content
+            McpService->>McpService: Accept response and exit loop
+        else Empty / error
+            McpService->>McpService: Wait backoff & continue loop
+        end
+    end
+
+    McpService->>StdIoServer: JSON-RPC tools/call generate_test_cases_from_content\n{ userStory, projectName, outputPath, testTypes, content }
+    StdIoServer->>FS: Write generated test case files (.json/.md/.feature)
+    FS-->>StdIoServer: Files written OK
+    StdIoServer-->>McpService: { content: [{ text: "Generated test cases saved to ..." }] }
+    McpService-->>VSCode: Result (message payload)
+    deactivate McpService
+
+    VSCode->>User: Show information message
+    opt User selects Open Output Directory
+        VSCode->>FS: revealFileInOS(outputPath)
+    end
+
+    Note over McpService,StdIoServer: Subsequent commands reuse the same child process until extension deactivates.
+    Note over Copilot,McpService: Copilot variants attempted in order of API command availability.

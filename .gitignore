@@ -1,0 +1,70 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Environment and results
+.env
+allure-results/
+allure-report/
+package-lock.json
+pnpm-lock.json
+
+# Editor-specific files
+.vscode/
+
+
+# Extension Build outputs
+out/
+
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Package manager locks (keep pnpm-lock.yaml for reproducible builds)
+package-lock.json
+yarn.lock
+
+# Coverage
+coverage/
+
+# Test artifacts
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+.env copy*
+.env.local
+
+# MCP specific
+.playwright-mcp/
+
+# Test case exports
+xray-tests/
+confluence-pages/
+confluence-pages-pes/
+user-stories-pes/
+xray-tests-pes/
+user-stories/
+test_cases/
+
+
+.env
+
+
+

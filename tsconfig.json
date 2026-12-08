@@ -1,0 +1,28 @@
+{
+    "compileOnSave": false,
+    "compilerOptions": {
+    "rootDir": ".",
+        "moduleResolution": "node16",
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "importHelpers": true,
+        "target": "es2017",
+        "module": "node16",
+    "typeRoots": ["./node_modules/@types"],
+    "lib": ["es2020", "dom"],
+        "jsx": "preserve",
+        "skipLibCheck": true,
+ 
+        "baseUrl": "./tests",
+        "paths": {
+            "@pages/*": ["framework/pages/*"],
+            "@constants/*": ["framework/constants/*"],
+            "@locators/*": ["framework/locators/*"]
+        },
+      
+        "resolveJsonModule": true,
+        "esModuleInterop": true
+       
+    },
+    "exclude": ["node_modules", "tmp", "allure-report", "allure-results", "playwright-report", "test-results"]
+}

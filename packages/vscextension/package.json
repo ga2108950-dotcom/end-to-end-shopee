@@ -1,0 +1,498 @@
+{
+  "name": "se-test-automation",
+  "displayName": "SE Test Automation",
+  "description": "VSCode extension to fetch JIRA user stories and generate test cases",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/your-repo.git"
+  },
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:jiraTestAutomation.fetchUserStories",
+    "onCommand:jiraTestAutomation.testConnection",
+    "onCommand:jiraTestAutomation.clearCacheAndTestConnection",
+    "onCommand:jiraTestAutomation.refreshUserStories",
+    "onCommand:jiraTestAutomation.saveTestCaseAsMarkdown",
+    "onCommand:jiraTestAutomation.saveTestCaseAsCSV",
+    "onCommand:jiraTestAutomation.saveAllTestCasesAsMarkdown",
+    "onCommand:jiraTestAutomation.saveAllTestCasesAsCSV",
+    "onCommand:jiraTestAutomation.pushTestCaseToJira",
+    "onView:jiraUserStories",
+    "onCommand:confluenceExtension.testConnection",
+    "onCommand:confluenceExtension.fetchSpaces",
+    "onCommand:confluenceExtension.searchContent",
+    "onView:confluenceSpaces"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jira",
+          "title": "SE JIRA",
+          "icon": "resources/logo.svg"
+        },
+        {
+          "id": "confluence",
+          "title": "Confluence",
+          "icon": "$(globe)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "jiraTestAutomation.fetchUserStories",
+        "title": "Fetch JIRA Stories by Input...",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.pushUserStoryToJira",
+        "title": "Push Markdown to JIRA (Update Description)",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.pushTestCaseToJira",
+        "title": "Push Test Case to JIRA (Update Description + Steps)",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.testConnection",
+        "title": "Test JIRA Connection",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.clearCacheAndTestConnection",
+        "title": "Clear Cache and Test JIRA Connection",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.refreshUserStories",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      
+      
+      {
+        "command": "jiraTestAutomation.openTestCasePanel",
+        "title": "Open Test Case Generator Panel",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.saveAsMarkdown",
+        "title": "Save as markdown to user-stories folder",
+        "icon": "$(save)",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.saveTestCaseAsMarkdown",
+        "title": "Save Test Case as markdown to test_cases folder",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.saveTestCaseAsCSV",
+        "title": "Save Test Case as CSV to xray-tests folder",
+        "icon": "$(table)"
+      },
+      {
+        "command": "jiraTestAutomation.saveAllUserStoriesAsMarkdown",
+        "title": "Save All User Stories as Markdown",
+        "icon": "$(save-all)"
+      },
+      {
+        "command": "jiraTestAutomation.saveAllTestCasesAsMarkdown",
+        "title": "Save All Test Cases to test_cases folder",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "jiraTestAutomation.saveAllTestCasesAsCSV",
+        "title": "Save All Test Cases as CSV",
+        "icon": "$(table)"
+      },
+      {
+        "command": "jiraTestAutomation.diagnoseTls",
+        "title": "Diagnose JIRA TLS / Certificate",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "jiraTestAutomation.toggleTlsVerification",
+        "title": "Toggle JIRA TLS Verification",
+        "category": "JIRA Test Automation"
+      },
+      {
+        "command": "confluenceExtension.testConnection",
+        "title": "Test Confluence Connection",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.queryBuilder",
+        "title": "Confluence Query Builder",
+        "icon": "$(search)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.fetchSpaces",
+        "title": "Fetch Confluence Spaces (Query Builder)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.searchContent",
+        "title": "Search Confluence Content (CQL)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.saveAsMarkdown",
+        "title": "Save Confluence Page as Markdown",
+        "icon": "$(save)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.refreshAndSaveAsMarkdown",
+        "title": "Refresh & Save Page with Full Content",
+        "icon": "$(sync)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.fetchChildPages",
+        "title": "Fetch Child Pages",
+        "icon": "$(list-tree)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.fetchPageWithChildren",
+        "title": "Fetch Page with All Descendants",
+        "icon": "$(type-hierarchy)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.savePageWithChildren",
+        "title": "Save Page and All Child Pages",
+        "icon": "$(save-all)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.saveAllPagesAsMarkdown",
+        "title": "Save All Pages as Markdown",
+        "icon": "$(save-all)",
+        "category": "Confluence"
+      },
+      {
+        "command": "confluenceExtension.clearCache",
+        "title": "Clear Confluence Cache",
+        "category": "Confluence"
+      }
+    ],
+    "views": {
+      "jira": [
+        {
+          "id": "jiraWelcome",
+          "name": "Welcome",
+          "when": "!jiraTestAutomation.hasIssues",
+          "icon": "resources/logo.svg"
+        },
+        {
+          "id": "jiraUserStories",
+          "name": "User Stories",
+          "when": "jiraTestAutomation.hasIssues",
+          "icon": "resources/logo.svg"
+        }
+      ],
+      "confluence": [
+        {
+          "id": "confluenceWelcome",
+          "name": "Welcome",
+          "when": "confluenceExtension.enabled && !confluenceExtension.hasSpaces"
+        },
+        {
+          "id": "confluenceSpaces",
+          "name": "Spaces",
+          "when": "confluenceExtension.enabled && confluenceExtension.hasSpaces"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "jiraWelcome",
+        "contents": "# Welcome to Test Automation! 🚀\n\n## JIRA Integration\n\n[🔧 Test JIRA Connection](command:jiraTestAutomation.testConnection)\n\n[📋 JIRA Query Builder](command:jiraTestAutomation.fetchUserStories)\n\n---\n\n## Confluence Integration\n\n[🌐 Test Confluence Connection](command:confluenceExtension.testConnection)\n\n[� Confluence Query Builder](command:confluenceExtension.queryBuilder)\n\n---\n\nThe Confluence Query Builder lets you:\n• Browse spaces and fetch pages\n• Search using CQL queries\n• Fetch pages by ID with children\n• Export pages as markdown",
+        "when": "!jiraTestAutomation.connectionTested"
+      },
+      {
+        "view": "jiraWelcome",
+        "contents": "# JIRA Connection Verified ✅\n\n## JIRA Integration\n\n[📋 JIRA Query Builder](command:jiraTestAutomation.fetchUserStories)\n\n[🔧 Test JIRA Connection Again](command:jiraTestAutomation.testConnection)\n\n---\n\n## Confluence Integration\n\n[🌐 Test Confluence Connection](command:confluenceExtension.testConnection)\n\n[🔍 Confluence Query Builder](command:confluenceExtension.queryBuilder)\n\n---\n\nThe Confluence Query Builder lets you:\n• Browse spaces and fetch pages\n• Search using CQL queries\n• Fetch pages by ID with children\n• Export pages as markdown",
+        "when": "jiraTestAutomation.connectionTested"
+      },
+      {
+        "view": "confluenceWelcome",
+        "contents": "# Welcome to Confluence Integration! 🌐\n\nStart by testing your Confluence connection.\n\n[🔧 Test Confluence Connection](command:confluenceExtension.testConnection)\n\n[🔍 Confluence Query Builder](command:confluenceExtension.queryBuilder)\n\nWith Confluence Query Builder you can:\n• Browse spaces and fetch pages\n• Search using CQL queries\n• Fetch pages by ID with children\n• Export pages as markdown",
+        "when": "confluenceExtension.enabled && !confluenceExtension.connectionTested"
+      },
+      {
+        "view": "confluenceWelcome",
+        "contents": "# Confluence Connected ✅\n\nYour Confluence connection is working!\n\n[🔍 Confluence Query Builder](command:confluenceExtension.queryBuilder)\n\n[🔧 Test Connection Again](command:confluenceExtension.testConnection)",
+        "when": "confluenceExtension.enabled && confluenceExtension.connectionTested"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "jiraTestAutomation.refreshUserStories",
+          "when": "view == jiraUserStories",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jiraTestAutomation.saveAllUserStoriesAsMarkdown",
+          "when": "view == jiraUserStories && jiraTestAutomation.hasIssues",
+          "group": "navigation@2"
+        },
+        {
+          "command": "confluenceExtension.refresh",
+          "when": "view == confluenceSpaces",
+          "group": "navigation@1"
+        },
+        {
+          "command": "confluenceExtension.saveAllPagesAsMarkdown",
+          "when": "view == confluenceSpaces && confluenceExtension.hasSpaces",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "jiraTestAutomation.saveAsMarkdown",
+          "when": "view == jiraUserStories && viewItem == storyIssue",
+          "group": "save@1"
+        },
+        {
+          "command": "jiraTestAutomation.saveTestCaseAsMarkdown",
+          "when": "view == jiraUserStories && viewItem == testIssue",
+          "group": "testcase@1"
+        },
+        {
+          "command": "jiraTestAutomation.saveTestCaseAsCSV",
+          "when": "view == jiraUserStories && viewItem == testIssue",
+          "group": "testcase@2"
+        },
+        {
+          "command": "confluenceExtension.saveAsMarkdown",
+          "when": "view == confluenceSpaces && viewItem == confluencePage",
+          "group": "save@1"
+        },
+        {
+          "command": "confluenceExtension.refreshAndSaveAsMarkdown",
+          "when": "view == confluenceSpaces && viewItem == confluencePage",
+          "group": "save@2"
+        },
+        {
+          "command": "confluenceExtension.fetchChildPages",
+          "when": "view == confluenceSpaces && viewItem == confluencePage",
+          "group": "children@1"
+        },
+        {
+          "command": "confluenceExtension.fetchPageWithChildren",
+          "when": "view == confluenceSpaces && viewItem == confluencePage",
+          "group": "children@2"
+        },
+        {
+          "command": "confluenceExtension.savePageWithChildren",
+          "when": "view == confluenceSpaces && viewItem == confluencePage",
+          "group": "children@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "jiraTestAutomation.pushUserStoryToJira",
+          "when": "resourceExtname == .md",
+          "group": "jira"
+        },
+        {
+          "command": "jiraTestAutomation.pushTestCaseToJira",
+          "when": "resourceExtname == .md || resourceExtname == .csv",
+          "group": "jira"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JIRA Test Automation",
+      "properties": {
+        "jiraTestAutomation.copilot.maxAttempts": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Maximum retry attempts when calling GitHub Copilot for test case generation before failing with an empty result error.",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraUrl": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA server URL",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraUsername": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA username/email (used if JIRA_USERNAME env not set)",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraPersonalAccessToken": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA Server/Data Center Personal Access Token (PAT). Used if JIRA_PAT env not set.",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraApiToken": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA Cloud API token (Basic auth with username). Deprecated for Server; prefer PAT.",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraPassword": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA Server password (Basic auth with username). Used if no PAT is provided.",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraCloudEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable Jira Cloud mode. When enabled, uses Cloud-specific authentication (API token required). When disabled, uses Server/DC mode (PAT recommended).",
+          "scope": "window"
+        },
+        "jiraTestAutomation.jiraProject": {
+          "type": "string",
+          "default": "",
+          "description": "JIRA project key"
+        },
+        "jiraTestAutomation.outputDirectory": {
+          "type": "string",
+          "default": "test-cases",
+          "description": "Directory to save generated test cases"
+        },
+        "jiraTestAutomation.rejectUnauthorized": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reject unauthorized/self-signed TLS certificates (override with JIRA_REJECT_UNAUTHORIZED=false). Set to false ONLY for trusted internal JIRA with self-signed certs."
+        },
+        "jiraTestAutomation.caCertPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to a custom CA certificate file to trust (can also use JIRA_CA_CERT_PATH env)."
+        },
+        "jiraTestAutomation.logLevel": {
+          "type": "string",
+          "default": "info",
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error",
+            "none"
+          ],
+          "description": "Set the logging level for the extension"
+        },
+        "jiraTestAutomation.environment": {
+          "type": "string",
+          "default": "dev",
+          "description": "Environment name used to select jira.config.<env>.json file (override with JIRA_ENV env var)."
+        },
+        "jiraTestAutomation.mcpServer.connectionMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "existing",
+            "spawn"
+          ],
+          "description": "MCP server connection mode: 'auto' tries existing server first then spawns, 'existing' only connects to running server, 'spawn' always creates new instance"
+        },
+        "jiraTestAutomation.mcpServer.host": {
+          "type": "string",
+          "default": "localhost",
+          "description": "Host for MCP server TCP connection"
+        },
+        "jiraTestAutomation.mcpServer.port": {
+          "type": "number",
+          "default": 3000,
+          "description": "Port for MCP server TCP connection"
+        },
+        "jiraTestAutomation.mcpServer.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds for MCP server operations"
+        },
+        "jiraTestAutomation.pushPreviewEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a diff preview before pushing markdown description updates to JIRA"
+        },
+        "jiraTestAutomation.acceptanceCriteriaFieldId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom field id (e.g. customfield_12345) used to store Acceptance Criteria when pushing markdown back to JIRA"
+        },
+        "jiraTestAutomation.pushPreviewWebview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show advanced side-by-side preview webview (Markdown vs JIRA) before confirming push"
+        },
+        "jiraTestAutomation.confluenceEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable Confluence integration (requires Confluence URL and credentials)"
+        },
+        "jiraTestAutomation.confluenceUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Confluence server URL (e.g., https://confluence.example.com)"
+        },
+        "jiraTestAutomation.confluenceUsername": {
+          "type": "string",
+          "default": "",
+          "description": "Confluence username/email (used if CONFLUENCE_USERNAME env not set)"
+        },
+        "jiraTestAutomation.confluencePersonalAccessToken": {
+          "type": "string",
+          "default": "",
+          "description": "Confluence Personal Access Token (PAT). Used if CONFLUENCE_PAT_TOKEN env not set."
+        },
+        "jiraTestAutomation.confluenceSpaceKey": {
+          "type": "string",
+          "default": "",
+          "description": "Default Confluence space key to fetch (e.g., DEV, PROJ). If not set, you'll be prompted for a space key."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "prebundle": "node scripts/bundle-config.js",
+    "compile": "tsc -p ./",
+    "typecheck": "tsc -p ./ --noEmit",
+    "bundle": "pnpm run prebundle && pnpm run typecheck && esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js --sourcemap --banner:js=\"/* Bundled with esbuild */\"",
+    "vscode:prepublish": "pnpm run bundle",
+    "watch": "tsc -watch -p ./",
+    "package": "pnpm run bundle && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "16.18.126",
+    "@types/vscode": "1.104.0",
+    "@vscode/vsce": "3.7.0",
+    "esbuild": "0.24.2",
+    "tslib": "2.8.1",
+    "typescript": "4.9.5"
+  },
+  "dependencies": {
+    "axios": "1.7.9",
+    "dotenv": "16.4.7"
+  }
+}

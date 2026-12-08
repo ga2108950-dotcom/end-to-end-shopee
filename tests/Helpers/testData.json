@@ -1,0 +1,14 @@
+{
+  "Product1": "AR8126ABLK",
+  "address": {
+    "street": "1164 Trymore Road",
+    "city": "Morristown",
+    "state": "Minnesota",
+    "zip_code": "55052",
+    "country": "United States",
+    "country_calling_code": "+1"
+  },
+  "contact": {
+    "phone_number": "507-678-3974"
+  }
+}

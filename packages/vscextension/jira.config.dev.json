@@ -1,0 +1,7 @@
+{
+  "jiraUrl": "https://jira.se.com",
+  "jiraPersonalAccessToken": "${BITBUCKET_TOKEN}",
+  "jiraProject": "MX",
+  "rejectUnauthorized": false,
+  "logLevel": "debug"
+}

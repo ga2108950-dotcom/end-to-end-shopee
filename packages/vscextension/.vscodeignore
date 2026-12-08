@@ -1,0 +1,68 @@
+# Source code and TypeScript files (keep only compiled JS)
+src/**
+tsconfig.json
+**/*.ts
+**/*.map
+**/*.tsbuildinfo
+
+# Development and build files
+.env
+.env.*
+.gitignore
+.git/**
+.vscode/**
+node_modules/**
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Documentation and development files
+README.md
+INSTALLATION.md
+CONFIGURATION_PRELOADING.md
+*.md
+
+# Test and development artifacts
+test/**
+tests/**
+**/*.test.js
+**/*.test.ts
+**/*.spec.js
+**/*.spec.ts
+coverage/**
+
+# Build and development scripts
+scripts/**
+webpack.config.js
+rollup.config.js
+babel.config.js
+.eslintrc.*
+.prettierrc.*
+jest.config.*
+
+# IDE and editor files
+.idea/**
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/**
+
+# Temporary files
+tmp/**
+temp/**
+
+# Config files that shouldn't be bundled
+jira.config.*.json
+
+# Keep these essential files:
+# - out/** (compiled JavaScript)
+# - resources/** (extension resources)
+# - package.json (extension manifest)
+# - LICENSE (if present)

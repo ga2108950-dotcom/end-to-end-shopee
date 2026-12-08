@@ -1,0 +1,6 @@
+{
+  "instructions": "For every element interaction, extract and store all attribute values (id, class, data-*, aria-*, etc.) in this file. Use this log to generate robust locators (id > CSS > fallback) for Playwright test code. Update after every interaction. This rule is global and must be enforced for every run of playwright-automation-interactive.prompt.md.",
+  "interactions": [
+    
+  ]
+}

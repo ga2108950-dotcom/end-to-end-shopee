@@ -1,0 +1,41 @@
+%% High-Level End-to-End Flow (Condensed)
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant Cmd as Command Handler
+    participant Svc as MCP Service
+    participant Proc as MCP Server (STDIO)
+    participant Cop as Copilot
+    participant FS as File System
+    participant Jira as JIRA
+
+    Dev->>Cmd: Trigger generate test cases
+    Cmd->>Jira: (Optional) Fetch/confirm issue details
+    Cmd->>Svc: generateTestCases(userStory,...)
+    Svc->>Svc: ensureServer()
+    alt First run
+        Svc->>Proc: Spawn child process
+    else Already running
+        Svc->>Proc: Reuse existing process
+    end
+    Svc->>Proc: tools/list
+    Proc-->>Svc: Available tools
+    Svc->>Svc: gatherWorkspaceContext()
+    Svc->>Cop: Send prompt (story + context)
+    loop Retry up to maxAttempts
+        Cop-->>Svc: Candidate JSON
+        alt Valid JSON-like content
+            Svc->>Svc: Accept
+        else Empty/invalid
+            Svc->>Svc: Backoff & continue
+        end
+    end
+    Svc->>Proc: tools/call generate_test_cases_from_content
+    Proc->>FS: Write test case artifacts
+    FS-->>Proc: Success
+    Proc-->>Svc: Result message
+    Svc-->>Cmd: Result summary
+    Cmd-->>Dev: Show success + option to open folder
+
+    note over Svc,Proc: Single persistent STDIO session
+    note over Cop,Svc: Response normalization & fallback variants

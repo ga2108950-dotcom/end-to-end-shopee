@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "playwright.showTrace": true,
+    "playwright.testDir": "./tests",
+    "playwright.configFile": "playwright.config.ts",
+    "typescript.preferences.includePackageJsonAutoImports": "auto",
+    "typescript.suggest.autoImports": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-playwright.playwright"
+    ]
+  }
+}

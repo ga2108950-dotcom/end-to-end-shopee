@@ -1,0 +1,13 @@
+{
+  "name": "test-automation",
+  "private": true,
+  "workspaces": ["tests", "packages/*"],
+  "devDependencies": {
+    "eslint": "^9.35.0",
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  }
+}

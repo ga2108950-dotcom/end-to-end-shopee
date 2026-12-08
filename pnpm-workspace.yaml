@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+  # Future workspace packages (planned):
+  # - tests/framework
+  # - packages/code-generator

@@ -1,0 +1,5 @@
+{
+  "baseUrl": "https://your-api.com",
+  "productsEndpoint": "/api/products",
+  "exampleEndpoint": "/api/example"
+}
